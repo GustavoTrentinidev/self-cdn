@@ -21,4 +21,8 @@ public class Image {
         this.imageCfg = imageCfg;
     }
 
+    public String getFileName() {
+        return oid + extension;
+    }
+
 }
