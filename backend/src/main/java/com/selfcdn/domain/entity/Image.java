@@ -12,13 +12,15 @@ public class Image {
     String oid;
     String filePath;
     String extension;
-    ImageCfg imageCfg;
+    Integer cdImageCfg;
 
-    public Image(String filePath, String extension, ImageCfg imageCfg) {
+    public Image() {}
+
+    public Image(String filePath, String extension, Integer cdImageCfg) {
         this.oid = UUID.randomUUID().toString().replace("-","");
         this.filePath = filePath;
         this.extension = extension;
-        this.imageCfg = imageCfg;
+        this.cdImageCfg = cdImageCfg;
     }
 
     public String getFileName() {

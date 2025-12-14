@@ -6,6 +6,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,7 +26,7 @@ public class ImageModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cdimage")
-    private Long cdImage;
+    private Integer cdImage;
 
     @Column(name = "oid", nullable = false)
     private String oid;
@@ -35,11 +38,28 @@ public class ImageModel {
     private String extension;
 
     @Column(name = "cdimgstoragecfg", nullable = false)
-    private Long cdImgStorageCfg;
+    private Integer cdImgStorageCfg;
 
     @Column(name = "dtcreated", nullable = false)
     private LocalDateTime dtCreated;
 
     @Column(name = "dtupdated", nullable = false)
     private LocalDateTime dtUpdated;
+
+    @PrePersist
+    private void prePersist() {
+        LocalDateTime now = LocalDateTime.now();
+        if (dtCreated == null) {
+            dtCreated = now;
+        }
+        if (dtUpdated == null) {
+            dtUpdated = now;
+        }
+    }
+
+    @PreUpdate
+    private void preUpdate() {
+        dtUpdated = LocalDateTime.now();
+    }
+
 }
