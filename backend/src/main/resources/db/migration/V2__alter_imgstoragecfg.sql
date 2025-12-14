@@ -1,0 +1,1 @@
+ALTER TABLE imgstoragecfg ALTER COLUMN cdstoragecfg DROP NOT NULL;

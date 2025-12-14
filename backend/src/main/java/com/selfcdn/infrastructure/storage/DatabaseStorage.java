@@ -7,7 +7,7 @@ import com.selfcdn.domain.valueobjects.ConnectionData;
 public class DatabaseStorage implements Storage {
     @Override
     public void save(Image image) {
-
+        // TODO: implementar
     }
 
     @Override
