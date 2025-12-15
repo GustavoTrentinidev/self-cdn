@@ -8,6 +8,7 @@ import com.selfcdn.domain.entity.Image;
 import com.selfcdn.domain.entity.Storage;
 import com.selfcdn.domain.enums.StorageType;
 import com.selfcdn.domain.exception.CacheSavingException;
+import com.selfcdn.domain.exception.StorageSavingException;
 import com.selfcdn.infrastructure.repository.ImageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Component;
 public class UploadImage {
     private final ImagePersistence imageRepository;
     private final CacheProvider cacheProvider;
+    private final StorageFactory storageFactory;
 
     /**
      * Uploads an image and returns its oid, which is used to in image get requests
@@ -35,10 +37,14 @@ public class UploadImage {
         cacheProvider.save(image, imageDTO.getFilePath());
 
         // TODO: esse storage type e os outros dados tem que vir da ImageCfg que deve ser criada antes da Image
-        Storage storage = StorageFactory.getStorage(StorageType.DB, null, null);
+        Storage storage = storageFactory.getStorage(StorageType.DB, null, null);
 
         // TODO: implementar save do DB
-        storage.save(image);
+        try {
+            storage.save(image);
+        } catch (StorageSavingException e) {
+            // TODO: implementar ROLLBACK
+        }
 
         return image.getOid();
     }
