@@ -1,9 +1,12 @@
 package com.selfcdn.infrastructure.storage;
 
+import com.selfcdn.application.environment.EnvironmentDetails;
 import com.selfcdn.domain.entity.Image;
 import com.selfcdn.domain.entity.Storage;
+import com.selfcdn.domain.exception.StorageFileNotFoundException;
 import com.selfcdn.domain.exception.StorageSavingException;
 import com.selfcdn.domain.valueobjects.ConnectionData;
+import com.selfcdn.infrastructure.gateways.ImageMapper;
 import com.selfcdn.infrastructure.model.ImageModel;
 import com.selfcdn.infrastructure.repository.ImageRepository;
 
@@ -11,10 +14,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 
 @RequiredArgsConstructor
 @Component
 public class DatabaseStorage implements Storage {
+    private final EnvironmentDetails environmentDetails;
     private final ImageRepository imageRepository;
 
     private ByteArrayOutputStream getByteArrayOutputStream(File file) throws IOException {
@@ -36,20 +43,39 @@ public class DatabaseStorage implements Storage {
         // poderia utilizar o gateway aqui também, mas não sei se faz sentido
         ImageModel imageModel = imageRepository.findByOid(image.getOid());
 
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = getByteArrayOutputStream(file);
-
+        try (ByteArrayOutputStream byteArrayOutputStream = getByteArrayOutputStream(file)) {
             imageModel.setFile(byteArrayOutputStream.toByteArray());
+            imageRepository.save(imageModel);
         } catch (IOException e) {
             throw new StorageSavingException(e);
         }
 
-        imageRepository.save(imageModel);
     }
 
     @Override
-    public Image get(String oid) {
-        return null;
+    public Image get(String oid) throws StorageFileNotFoundException {
+        ImageModel imageModel = imageRepository.findByOid(oid);
+
+        if (imageModel == null) {
+            throw new StorageFileNotFoundException("File not found on storage: " + oid);
+        }
+
+        Image image = ImageMapper.toEntity(imageModel);
+
+        Path outputStream = environmentDetails.resolve(image.getFileName());
+
+        try {
+            Files.write(
+                    outputStream,
+                    imageModel.getFile()
+            );
+        } catch (IOException e) {
+            throw new StorageFileNotFoundException(e);
+        }
+
+        image.setFilePath(outputStream.toString());
+
+        return image;
     }
 
     @Override

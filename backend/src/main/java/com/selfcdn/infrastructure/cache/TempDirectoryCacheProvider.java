@@ -27,8 +27,10 @@ public class TempDirectoryCacheProvider implements CacheProvider {
         try {
             Path oldPath = new File(filePath).toPath();
             Path newPath = environmentDetails.resolve(image.getFileName());
-            Files.copy(oldPath, newPath, StandardCopyOption.REPLACE_EXISTING);
-            Files.deleteIfExists(oldPath);
+            if (!oldPath.toString().equals(newPath.toString())) {
+                Files.copy(oldPath, newPath, StandardCopyOption.REPLACE_EXISTING);
+                Files.deleteIfExists(oldPath);
+            }
             image.setFilePath(newPath.toString());
         } catch (IOException e) {
             throw new CacheSavingException(e);

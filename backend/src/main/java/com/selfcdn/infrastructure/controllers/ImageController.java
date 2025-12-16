@@ -7,6 +7,7 @@ import com.selfcdn.domain.exception.CacheFileNotFoundException;
 import com.selfcdn.domain.exception.CacheSavingException;
 
 import com.selfcdn.domain.exception.ImageNotFoundException;
+import com.selfcdn.domain.exception.StorageFileNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -56,7 +57,7 @@ public class ImageController {
     }
 
     @GetMapping(value = "/{oid}")
-    public ResponseEntity<Resource> getImage(@PathVariable String oid) {
+    public ResponseEntity<Resource> getImage(@PathVariable String oid) throws StorageFileNotFoundException, CacheSavingException{
         try {
             String imagePath = getImage.execute(oid);
             Path filePath = Path.of(imagePath);
