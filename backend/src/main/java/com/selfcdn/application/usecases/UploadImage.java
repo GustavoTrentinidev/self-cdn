@@ -39,7 +39,6 @@ public class UploadImage {
         // TODO: esse storage type e os outros dados tem que vir da ImageCfg que deve ser criada antes da Image
         Storage storage = storageFactory.getStorage(StorageType.DB, null, null);
 
-        // TODO: implementar save do DB
         try {
             storage.save(image);
         } catch (StorageSavingException e) {

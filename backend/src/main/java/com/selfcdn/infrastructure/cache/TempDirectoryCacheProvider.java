@@ -16,7 +16,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-// VAI SER INJETADO NO USE CASE VIA @RequiredArgsConstructor
 @Component
 @RequiredArgsConstructor
 public class TempDirectoryCacheProvider implements CacheProvider {
