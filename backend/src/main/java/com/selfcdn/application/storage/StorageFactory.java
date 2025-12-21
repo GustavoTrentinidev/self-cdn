@@ -6,12 +6,18 @@ import com.selfcdn.domain.valueobjects.ConnectionData;
 
 import com.selfcdn.infrastructure.storage.AwsStorage;
 import com.selfcdn.infrastructure.storage.DatabaseStorage;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 // TODO: tem como melhorar essa factory aqui fazendo o Spring injetar as dependencias
+@Component
+@RequiredArgsConstructor
 public class StorageFactory {
-    public static Storage getStorage(StorageType storageType, CloudProvider provider, ConnectionData connectionData) {
+    private final DatabaseStorage databaseStorage;
+
+    public Storage getStorage(StorageType storageType, CloudProvider provider, ConnectionData connectionData) {
         if (storageType == StorageType.DB) {
-            return new DatabaseStorage();
+            return databaseStorage;
         }
 
         if (storageType == StorageType.FILESYSTEM) {

@@ -2,11 +2,12 @@ package com.selfcdn.infrastructure.storage;
 
 import com.selfcdn.domain.entity.Image;
 import com.selfcdn.domain.entity.Storage;
+import com.selfcdn.domain.exception.StorageSavingException;
 import com.selfcdn.domain.valueobjects.ConnectionData;
 
 public class AwsStorage implements Storage {
     @Override
-    public void save(Image image) {
+    public void save(Image image) throws StorageSavingException {
 
     }
 

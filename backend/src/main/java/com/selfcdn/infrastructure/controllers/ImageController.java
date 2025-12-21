@@ -7,6 +7,7 @@ import com.selfcdn.domain.exception.CacheFileNotFoundException;
 import com.selfcdn.domain.exception.CacheSavingException;
 
 import com.selfcdn.domain.exception.ImageNotFoundException;
+import com.selfcdn.domain.exception.StorageFileNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -37,8 +38,7 @@ public class ImageController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public String uploadImage(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("extension") String extension,
-            @RequestParam(value = "cdStorageConfig", required = false) Integer cdStorageConfig
+            @RequestParam("extension") String extension
     ) throws CacheSavingException, IOException {
         Path tempFile = Files.createTempFile("upload-", extension); // passar o tempdirectory
         file.transferTo(tempFile);
@@ -46,7 +46,6 @@ public class ImageController {
         ImageDTO imageDTO = new ImageDTO();
         imageDTO.setFilePath(tempFile.toString());
         imageDTO.setExtension(extension);
-        imageDTO.setCdStorageConfig(cdStorageConfig);
 
         String oid = uploadImage.execute(imageDTO);
 
@@ -56,7 +55,7 @@ public class ImageController {
     }
 
     @GetMapping(value = "/{oid}")
-    public ResponseEntity<Resource> getImage(@PathVariable String oid) {
+    public ResponseEntity<Resource> getImage(@PathVariable String oid) throws StorageFileNotFoundException, CacheSavingException{
         try {
             String imagePath = getImage.execute(oid);
             Path filePath = Path.of(imagePath);

@@ -8,5 +8,4 @@ import java.io.File;
 public class ImageDTO {
     String filePath;
     String extension;
-    Integer cdStorageConfig;
 }
