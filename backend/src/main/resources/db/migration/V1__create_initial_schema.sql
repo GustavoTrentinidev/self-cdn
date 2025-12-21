@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS storagecfg (
   cdstoragecfg BIGSERIAL PRIMARY KEY,
   idstoragecfg TEXT NOT NULL,
   connectiondata JSON NOT NULL,
+  fgstoragetype INT NOT NULL,
   dtcreated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   dtupdated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

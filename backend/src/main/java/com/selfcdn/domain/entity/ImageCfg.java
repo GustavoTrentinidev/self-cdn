@@ -9,5 +9,6 @@ import lombok.Setter;
 @Setter
 public class ImageCfg {
     Integer cdImageCfg;
+    Integer cdStorageCfg;
     StorageType storageType;
 }

@@ -38,8 +38,7 @@ public class ImageController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public String uploadImage(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("extension") String extension,
-            @RequestParam(value = "cdStorageConfig", required = false) Integer cdStorageConfig
+            @RequestParam("extension") String extension
     ) throws CacheSavingException, IOException {
         Path tempFile = Files.createTempFile("upload-", extension); // passar o tempdirectory
         file.transferTo(tempFile);
@@ -47,7 +46,6 @@ public class ImageController {
         ImageDTO imageDTO = new ImageDTO();
         imageDTO.setFilePath(tempFile.toString());
         imageDTO.setExtension(extension);
-        imageDTO.setCdStorageConfig(cdStorageConfig);
 
         String oid = uploadImage.execute(imageDTO);
 

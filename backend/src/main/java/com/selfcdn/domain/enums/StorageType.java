@@ -15,4 +15,12 @@ public enum StorageType {
         return type;
     }
 
+    public static StorageType of(Integer type) {
+        for (StorageType storageType : values()) {
+            if (storageType.getType().equals(type)) {
+                return storageType;
+            }
+        }
+        return null;
+    }
 }
