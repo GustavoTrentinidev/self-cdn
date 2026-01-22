@@ -1,0 +1,1 @@
+# not a cdn, just fast images

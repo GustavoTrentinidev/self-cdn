@@ -1,6 +1,5 @@
 package com.selfcdn.infrastructure.gateways;
 
-import com.selfcdn.application.image.ImageDTO;
 import com.selfcdn.domain.entity.Image;
 import com.selfcdn.infrastructure.model.ImageModel;
 
