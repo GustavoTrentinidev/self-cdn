@@ -14,6 +14,7 @@ import com.selfcdn.domain.exception.StorageSavingException;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Component
@@ -28,6 +29,7 @@ public class UploadImage {
      * @param imageDTO image data transfer object
      * @return Image oid
      */
+    @Transactional
     public String execute(ImageDTO imageDTO) throws CacheSavingException {
         ImageCfg imageCfg = createImageCfg();
 
@@ -44,7 +46,7 @@ public class UploadImage {
         try {
             storage.save(image);
         } catch (StorageSavingException e) {
-            // TODO: implementar ROLLBACK
+            throw new RuntimeException(); // Por conta do @Transactional faz rollback, mas poderia ter uma exception especifica
         }
 
         return image.getOid();

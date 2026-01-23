@@ -3,7 +3,6 @@ package com.selfcdn.infrastructure.controllers;
 import com.selfcdn.application.image.ImageDTO;
 import com.selfcdn.application.usecases.GetImage;
 import com.selfcdn.application.usecases.UploadImage;
-import com.selfcdn.domain.exception.CacheFileNotFoundException;
 import com.selfcdn.domain.exception.CacheSavingException;
 
 import com.selfcdn.domain.exception.ImageNotFoundException;

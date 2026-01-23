@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class StorageFactory {
     private final DatabaseStorage databaseStorage;
+    private final AwsStorage awsStorage;
 
     public Storage getStorage(StorageType storageType, CloudProvider provider, ConnectionData connectionData) {
         if (storageType == StorageType.DB) {
@@ -25,7 +26,7 @@ public class StorageFactory {
         }
 
         if (provider == CloudProvider.AWS) {
-            return new AwsStorage();
+            return awsStorage;
         }
 
         if (provider == CloudProvider.AZURE) {

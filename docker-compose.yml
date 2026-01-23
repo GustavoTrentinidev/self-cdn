@@ -15,6 +15,16 @@ services:
     networks:
       - self-cdn-network
     restart: unless-stopped
+  s3:
+    image: localstack/localstack:latest
+    container_name: self-cdn-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-1
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
 
 volumes:
   postgres_data:
